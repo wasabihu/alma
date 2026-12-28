@@ -596,7 +596,7 @@ func (a *App) botIMBubble(c *ui.Context, p *theme.Palette, ts *threadState, r *b
 				switch {
 				case txt == "":
 				case !r.s.self && botIMMarkdownRe.MatchString(txt):
-					a.botIMMarkdownText(c, p, txt)
+					a.botIMMarkdownText(c, p, "im-md-"+strconv.Itoa(partIdx)+"-"+strconv.Itoa(j), txt)
 				default:
 					a.botIMText(c, p, txt, fg, r.s.self)
 				}
@@ -704,7 +704,7 @@ var botIMMds = map[*App]*botIMMd{}
 
 // botIMMarkdownText is a bot's Markdown text in its bubble: Alma's prose,
 // at the bubble's 14px and 1.5, tables scrolling inside the bubble.
-func (a *App) botIMMarkdownText(c *ui.Context, p *theme.Palette, text string) {
+func (a *App) botIMMarkdownText(c *ui.Context, p *theme.Palette, key, text string) {
 	s := a.msgMarkdown(p)
 	m := botIMMds[a]
 	if m == nil {
@@ -728,7 +728,7 @@ func (a *App) botIMMarkdownText(c *ui.Context, p *theme.Palette, text string) {
 		th.Text = p.Foreground
 		m.o.Theme = &th
 	}
-	ui.Column(c.Key("im-md")).MinWidth(0).Shrink(1).Children(func() {
+	ui.Column(c.Key(key)).MinWidth(0).Shrink(1).Children(func() {
 		markdown.View(c, strings.TrimSpace(text), &m.o)
 	})
 }
